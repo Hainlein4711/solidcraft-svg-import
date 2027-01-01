@@ -7,15 +7,17 @@ mod xml;
 
 #[cfg(target_arch = "wasm32")]
 mod component {
-    wit_bindgen::generate!({ path: "wit", world: "importer-plugin" });
+    wit_bindgen::generate!({ path: "wit", world: "importer-dialog-plugin" });
 
     use craft::plugin::types::{FieldFailure, PluginError};
     use craft::plugin::{design, source};
+    use exports::craft::plugin::dialog_provider;
     use exports::craft::plugin::importer::Guest;
-    use serde_json::Value;
+    use serde_json::{Value, json};
 
     use crate::design_gen::{ImportOptions, build_design};
     use crate::geom::extract_scene;
+    use crate::inspect_svg_prefix;
     use crate::xml::parse_xml;
 
     struct SvgImporter;
@@ -79,7 +81,66 @@ mod component {
         }
     }
 
+    impl dialog_provider::Guest for SvgImporter {
+        fn update_fields(_entry: String, context_json: String) -> Result<String, PluginError> {
+            let ctx: Value = serde_json::from_str(&context_json)
+                .map_err(|e| invalid("context", format!("invalid context JSON: {e}")))?;
+            let dpi = ctx
+                .get("values")
+                .and_then(|v| v.get("dpi"))
+                .and_then(Value::as_f64)
+                .unwrap_or(96.0);
+            let Ok(prefix) = source::read("", 0, 65_536) else {
+                return Ok(json!({ "fields": {} }).to_string());
+            };
+            let text = String::from_utf8_lossy(&prefix);
+            Ok(inspect_svg_prefix(&text, dpi).to_string())
+        }
+    }
+
     export!(SvgImporter);
+}
+
+pub fn inspect_svg_prefix(prefix: &str, dpi: f64) -> serde_json::Value {
+    let shape_count = ["<path", "<rect", "<circle", "<ellipse", "<polygon", "<polyline"]
+        .iter()
+        .map(|tag| prefix.matches(tag).count())
+        .sum::<usize>();
+    if let Ok(root) = xml::parse_xml(prefix) {
+        let scene = geom::extract_scene(&root, dpi, 1.0, 8, true);
+        let (min_x, min_y, max_x, max_y) = scene.groups.iter().fold(
+            (f64::INFINITY, f64::INFINITY, f64::NEG_INFINITY, f64::NEG_INFINITY),
+            |acc, g| {
+                g.outer.iter().fold(acc, |(ax0, ay0, ax1, ay1), &[x, y]| {
+                    (ax0.min(x), ay0.min(y), ax1.max(x), ay1.max(y))
+                })
+            },
+        );
+        if min_x.is_finite() && max_x.is_finite() {
+            let w = (max_x - min_x).max(0.0);
+            let h = (max_y - min_y).max(0.0);
+            return serde_json::json!({
+                "fields": {
+                    "scale_factor": {
+                        "description": format!(
+                            "Detected SVG: {:.1} × {:.1} mm ({} closed contour(s), {} shape tag(s)). Scale multiplier applied to SVG units.",
+                            w, h, scene.groups.len(), shape_count
+                        )
+                    }
+                }
+            });
+        }
+    }
+    serde_json::json!({
+        "fields": {
+            "scale_factor": {
+                "description": format!(
+                    "Detected SVG prefix (~{} shape tag(s)). Scale multiplier applied to SVG units.",
+                    shape_count
+                )
+            }
+        }
+    })
 }
 
 #[cfg(test)]
@@ -183,5 +244,21 @@ mod tests {
         let root = parse_xml(svg).unwrap();
         let scene = extract_scene(&root, 96.0, 1.0, 12, true);
         assert_eq!(scene.groups.len(), 2);
+    }
+
+    #[test]
+    fn file_aware_prefix_inspector_reports_dimensions() {
+        let svg = r#"<svg width="80mm" height="40mm" viewBox="0 0 80 40"><rect x="0" y="0" width="80" height="40"/></svg>"#;
+        let out = crate::inspect_svg_prefix(svg, 96.0);
+        let desc = out["fields"]["scale_factor"]["description"].as_str().unwrap();
+        assert!(desc.contains("80.0 × 40.0 mm"));
+    }
+
+    #[test]
+    fn file_aware_prefix_inspector_handles_truncated_prefix() {
+        let partial = r#"<svg width="100mm" height="50mm"><path d="M0 0 L10 10"/><circle cx="5" cy="5" r="2"/>"#;
+        let out = crate::inspect_svg_prefix(partial, 96.0);
+        let desc = out["fields"]["scale_factor"]["description"].as_str().unwrap();
+        assert!(desc.contains("2 shape tag(s)"));
     }
 }

@@ -1,11 +1,12 @@
 {
   "id": "svg-import",
   "name": "SVG Vector Importer",
-  "version": "0.1.0",
-  "min_host_version": "0.68.0",
-  "description": "Clean-room SVG (.svg) vector importer: turns paths, Bezier curves, arcs, rectangles, circles, ellipses, polygons, and nested holes into native SolidCraft sketches and extruded bodies.",
+  "version": "0.2.0",
+  "min_host_version": "0.75.0",
+  "description": "Clean-room SVG (.svg) vector importer with file-aware dimension preview: turns paths, Bezier curves, arcs, rectangles, circles, ellipses, polygons, and nested holes into native SolidCraft sketches and extruded bodies.",
   "capabilities": [
-    "formats@0.2"
+    "formats@0.2",
+    "dialog@0.1"
   ],
   "runtime": {
     "module": "svg-import.wasm",

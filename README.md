@@ -13,7 +13,7 @@ Clean-room `.svg` vector importer for SolidCraft. Converts SVG paths (`M/L/H/V/C
 
 ## Requirements
 
-- SolidCraft 0.68.0 or newer
+- SolidCraft 0.75.0 or newer
 
 ## License
 
