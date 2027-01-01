@@ -1,0 +1,15 @@
+{
+  "entry": "import",
+  "file": "sketch-only.svg",
+  "params": {
+    "mode": "sketch-only"
+  },
+  "expect": {
+    "reply": {
+      "bodies": 0
+    },
+    "model": {
+      "body_count": 0
+    }
+  }
+}

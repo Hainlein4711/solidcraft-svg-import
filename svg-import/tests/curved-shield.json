@@ -1,0 +1,19 @@
+{
+  "entry": "import",
+  "file": "curved-shield.svg",
+  "params": {
+    "mode": "extrude",
+    "extrude_height_mm": 5.0
+  },
+  "expect": {
+    "reply": {
+      "bodies": 1
+    },
+    "model": {
+      "body_count": 1,
+      "total": {
+        "open_bodies_skipped": 0
+      }
+    }
+  }
+}

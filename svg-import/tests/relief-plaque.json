@@ -1,0 +1,21 @@
+{
+  "entry": "import",
+  "file": "relief-plaque.svg",
+  "params": {
+    "mode": "relief-plate",
+    "extrude_height_mm": 4.0,
+    "base_plate_mm": 2.5,
+    "base_margin_mm": 5.0
+  },
+  "expect": {
+    "reply": {
+      "bodies": 4
+    },
+    "model": {
+      "body_count": 4,
+      "total": {
+        "open_bodies_skipped": 0
+      }
+    }
+  }
+}

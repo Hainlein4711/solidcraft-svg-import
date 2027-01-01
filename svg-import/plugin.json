@@ -1,0 +1,104 @@
+{
+  "id": "svg-import",
+  "name": "SVG Vector Importer",
+  "version": "0.1.0",
+  "min_host_version": "0.68.0",
+  "description": "Clean-room SVG (.svg) vector importer: turns paths, Bezier curves, arcs, rectangles, circles, ellipses, polygons, and nested holes into native SolidCraft sketches and extruded bodies.",
+  "capabilities": [
+    "formats@0.2"
+  ],
+  "runtime": {
+    "module": "svg-import.wasm",
+    "commands": [],
+    "entries": [
+      {
+        "name": "import",
+        "kind": "importer",
+        "extensions": [
+          "svg"
+        ],
+        "label": "SVG Vector (.svg)",
+        "input_schema": {
+          "type": "object",
+          "title": "SVG Vector Import",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-icon": "icons/svg-import.svg",
+          "properties": {
+            "mode": {
+              "type": "string",
+              "title": "Import mode",
+              "default": "extrude",
+              "oneOf": [
+                { "const": "extrude", "title": "Extruded solid bodies" },
+                { "const": "relief-plate", "title": "Relief plaque with base plate" },
+                { "const": "sketch-only", "title": "2D sketches only" }
+              ],
+              "x-solidcraft-section": "Output"
+            },
+            "extrude_height_mm": {
+              "type": "number",
+              "title": "Extrusion height",
+              "unit": "mm",
+              "default": 4.0,
+              "minimum": 0.2,
+              "maximum": 200.0,
+              "x-solidcraft-visible-when": { "field": "mode", "in": ["extrude", "relief-plate"] },
+              "x-solidcraft-section": "Output"
+            },
+            "base_plate_mm": {
+              "type": "number",
+              "title": "Base plate thickness",
+              "unit": "mm",
+              "default": 2.0,
+              "minimum": 0.5,
+              "maximum": 50.0,
+              "x-solidcraft-visible-when": { "field": "mode", "eq": "relief-plate" },
+              "x-solidcraft-section": "Output"
+            },
+            "base_margin_mm": {
+              "type": "number",
+              "title": "Base plate margin",
+              "unit": "mm",
+              "default": 5.0,
+              "minimum": 1.0,
+              "maximum": 50.0,
+              "x-solidcraft-visible-when": { "field": "mode", "eq": "relief-plate" },
+              "x-solidcraft-section": "Output"
+            },
+            "scale_factor": {
+              "type": "number",
+              "title": "Scale factor",
+              "default": 1.0,
+              "minimum": 0.01,
+              "maximum": 100.0,
+              "x-solidcraft-section": "Geometry"
+            },
+            "dpi": {
+              "type": "number",
+              "title": "CSS pixels per inch (DPI)",
+              "default": 96.0,
+              "minimum": 72.0,
+              "maximum": 300.0,
+              "x-solidcraft-section": "Geometry"
+            },
+            "curve_segments": {
+              "type": "integer",
+              "title": "Curve subdivision segments",
+              "default": 16,
+              "minimum": 4,
+              "maximum": 64,
+              "x-solidcraft-section": "Geometry"
+            },
+            "flip_y": {
+              "type": "boolean",
+              "title": "Flip Y axis upright",
+              "default": true,
+              "x-solidcraft-section": "Geometry"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

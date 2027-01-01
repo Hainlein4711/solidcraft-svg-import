@@ -1,0 +1,7 @@
+{
+  "entry": "import",
+  "file": "error-empty.svg",
+  "expect": {
+    "error": "unsupported"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "id": "svg-import",
+  "name": "SVG Vector Importer",
+  "kind": "plugin",
+  "version": "0.1.0",
+  "licence": "Apache-2.0",
+  "min_app_version": "0.68.0",
+  "summary": "Import SVG (.svg) vector graphics as native SolidCraft sketches and extruded 3D bodies, with Bezier curves, arcs, transforms, and hole detection.",
+  "description": "README.md",
+  "category": "importers",
+  "tags": [
+    "svg",
+    "importer",
+    "vector",
+    "path",
+    "2d",
+    "extrude",
+    "cad"
+  ],
+  "permissions": [],
+  "files": [
+    {
+      "asset": "svg-import-0.1.0.zip",
+      "role": "package"
+    },
+    {
+      "path": "images/workshop-card.png",
+      "role": "image"
+    },
+    {
+      "path": "images/logo-badge.png",
+      "role": "image"
+    },
+    {
+      "path": "images/ring-with-holes.png",
+      "role": "image"
+    },
+    {
+      "path": "images/curved-shield.png",
+      "role": "image"
+    },
+    {
+      "path": "images/relief-plaque.png",
+      "role": "image"
+    }
+  ]
+}
