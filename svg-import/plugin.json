@@ -1,13 +1,16 @@
 {
   "id": "svg-import",
   "name": "SVG Vector Importer",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "min_host_version": "0.75.0",
   "description": "Clean-room SVG (.svg) vector importer with file-aware dimension preview: turns paths, Bezier curves, arcs, rectangles, circles, ellipses, polygons, and nested holes into native SolidCraft sketches and extruded bodies.",
   "capabilities": [
     "formats@0.2",
     "dialog@0.1"
   ],
+  "updates": {
+    "github": "Hainlein4711/solidcraft-svg-import"
+  },
   "runtime": {
     "module": "svg-import.wasm",
     "commands": [],
@@ -31,11 +34,21 @@
               "title": "Import mode",
               "default": "extrude",
               "oneOf": [
-                { "const": "extrude", "title": "Extruded solid bodies" },
-                { "const": "relief-plate", "title": "Relief plaque with base plate" },
-                { "const": "sketch-only", "title": "2D sketches only" }
+                {
+                  "const": "extrude",
+                  "title": "Extruded solid bodies"
+                },
+                {
+                  "const": "relief-plate",
+                  "title": "Relief plaque with base plate"
+                },
+                {
+                  "const": "sketch-only",
+                  "title": "2D sketches only"
+                }
               ],
-              "x-solidcraft-section": "Output"
+              "x-solidcraft-section": "Output",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-svg-import#readme"
             },
             "extrude_height_mm": {
               "type": "number",
@@ -44,7 +57,13 @@
               "default": 4.0,
               "minimum": 0.2,
               "maximum": 200.0,
-              "x-solidcraft-visible-when": { "field": "mode", "in": ["extrude", "relief-plate"] },
+              "x-solidcraft-visible-when": {
+                "field": "mode",
+                "in": [
+                  "extrude",
+                  "relief-plate"
+                ]
+              },
               "x-solidcraft-section": "Output"
             },
             "base_plate_mm": {
@@ -54,7 +73,10 @@
               "default": 2.0,
               "minimum": 0.5,
               "maximum": 50.0,
-              "x-solidcraft-visible-when": { "field": "mode", "eq": "relief-plate" },
+              "x-solidcraft-visible-when": {
+                "field": "mode",
+                "eq": "relief-plate"
+              },
               "x-solidcraft-section": "Output"
             },
             "base_margin_mm": {
@@ -64,7 +86,10 @@
               "default": 5.0,
               "minimum": 1.0,
               "maximum": 50.0,
-              "x-solidcraft-visible-when": { "field": "mode", "eq": "relief-plate" },
+              "x-solidcraft-visible-when": {
+                "field": "mode",
+                "eq": "relief-plate"
+              },
               "x-solidcraft-section": "Output"
             },
             "scale_factor": {

@@ -15,6 +15,13 @@ Clean-room `.svg` vector importer for SolidCraft. Converts SVG paths (`M/L/H/V/C
 
 - SolidCraft 0.75.0 or newer
 
+
+## Works well with
+
+- [Lightbox Maker](https://workshop.solidcraft.io/plugin/hainlein/lightbox-maker)
+- [Cutters & Stencils](https://workshop.solidcraft.io/plugin/hainlein/cutters)
+- [Laser SVG & Cutlist Exporter](https://workshop.solidcraft.io/plugin/hainlein/laser-svg-export)
+
 ## License
 
 Dual-licensed under MIT OR Apache-2.0 (`LICENSE-MIT`, `LICENSE-APACHE`).

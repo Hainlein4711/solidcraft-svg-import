@@ -3,7 +3,7 @@
   "id": "svg-import",
   "name": "SVG Vector Importer",
   "kind": "plugin",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "licence": "Apache-2.0",
   "min_app_version": "0.75.0",
   "summary": "Import SVG (.svg) vector graphics as native sketches and 3D bodies, with file-aware dimension preview, Bezier curves, arcs, and hole detection.",
@@ -21,7 +21,7 @@
   "permissions": [],
   "files": [
     {
-      "asset": "svg-import-0.2.0.zip",
+      "asset": "svg-import-0.2.1.zip",
       "role": "package"
     },
     {
